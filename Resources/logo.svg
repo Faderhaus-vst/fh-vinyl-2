@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- FH-Logo-Muster: dunkle Kachel, Symbol als Strich in der Farbe des Plugins -->
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#111111"/>
+  <rect x="4.5" y="4.5" width="247" height="247" rx="55.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <g fill="none" stroke="#e2703a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vinyl 2: Platte, Tonarm und VU-Bogen -->
+    <circle cx="112" cy="140" r="64"/>
+    <circle cx="112" cy="140" r="16"/>
+    <path d="M196 56 V132 L160 168"/>
+    <path d="M64 60 A60 60 0 0 1 116 44"/>
+  </g>
+</svg>
