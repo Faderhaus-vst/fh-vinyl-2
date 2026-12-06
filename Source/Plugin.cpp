@@ -424,7 +424,9 @@ private:
         vskin::drawBracket (g, o.x + 342.0f, o.y + 408.0f, 240.0f, pb::tr ("label.noiseCrackle"));
         vskin::drawVSep (g, o.x + 587.0f, o.y + 412.0f, 256.0f);
         vskin::drawBracket (g, o.x + 594.0f, o.y + 408.0f, 240.0f, "WOW & FLUTTER");
-        vskin::drawText (g, pb::tr ("label.warpModel"), vskin::styles::eng(), Rectangle<float> (754.0f, 434.0f + 89.5f + 31.0f, 80.0f, 11.0f) + o);
+        // so breit wie eine Reglerzelle, damit es nicht an FLUTTER DEPTH stößt
+        vskin::drawText (g, pb::tr ("label.warpModel"), vskin::styles::eng(), Rectangle<float> (754.0f, 434.0f + 89.5f + 31.0f, 80.0f, 11.0f) + o,
+                         Justification::centred, 72.0f);
         vskin::drawVSep (g, o.x + 839.0f, o.y + 412.0f, 256.0f);
         vskin::drawBracket (g, o.x + 846.0f, o.y + 408.0f, 246.0f, pb::tr ("label.armPhase"));
         vskin::drawText (g, "PHASE", vskin::styles::eng(), Rectangle<float> (852.0f, 556.0f, phaseWidth, 11.0f) + o);

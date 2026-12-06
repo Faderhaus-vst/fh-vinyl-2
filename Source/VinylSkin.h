@@ -45,9 +45,11 @@ namespace vskin
     }
 
     float textWidth (const juce::String&, const TextStyle&);
-    /** Zeichnet eine Textzeile wie eine CSS-Zeilenbox (Höhe = Zeilenhöhe, Text senkrecht darin zentriert). */
+    /** Zeichnet eine Textzeile wie eine CSS-Zeilenbox (Höhe = Zeilenhöhe, Text senkrecht darin zentriert).
+        maxWidth > 0: ist der Text breiter, wird zuerst die Laufweite bis auf 0 verringert, dann die Schrift
+        waagrecht gestaucht (höchstens auf 80 %), bis er passt. Text, der passt, bleibt unverändert. */
     void drawText (juce::Graphics&, const juce::String&, const TextStyle&, juce::Rectangle<float> lineBox,
-                   juce::Justification horizontal = juce::Justification::centred);
+                   juce::Justification horizontal = juce::Justification::centred, float maxWidth = 0.0f);
 
     //==============================================================================
     // Zeichen-Hilfen (CSS -> JUCE)

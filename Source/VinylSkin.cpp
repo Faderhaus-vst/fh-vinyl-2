@@ -315,20 +315,37 @@ namespace vskin
         return glyphWidth (layoutGlyphs (s, st), st);
     }
 
-    void drawText (Graphics& g, const String& s, const TextStyle& st, Rectangle<float> box, Justification j)
+    void drawText (Graphics& g, const String& s, const TextStyle& st, Rectangle<float> box, Justification j, float maxWidth)
     {
         if (s.isEmpty() || st.colour.isTransparent())
             return;
 
-        const auto ga = layoutGlyphs (s, st);
-        const float w = glyphWidth (ga, st);
+        auto ga = layoutGlyphs (s, st);
+        float w = glyphWidth (ga, st);
+        float squeeze = 1.0f;
+
+        // Zu breit für den Platz (lange Beschriftung, Deutsch): erst enger setzen, dann schmaler
+        if (maxWidth > 0.0f && w > maxWidth)
+        {
+            const int gaps = jmax (1, s.length() - 1);
+            auto tight = st;
+            tight.tracking = jmax (0.0f, st.tracking - (w - maxWidth) / (float) gaps);
+            ga = layoutGlyphs (s, tight);
+            w = glyphWidth (ga, tight);
+            if (w > maxWidth)
+            {
+                squeeze = jmax (0.8f, maxWidth / w);
+                w *= squeeze;
+            }
+        }
+
         const auto hf = j.getOnlyHorizontalFlags();
         const float x = (hf & Justification::left) != 0 ? box.getX()
                       : (hf & Justification::right) != 0 ? box.getRight() - w
                       : box.getCentreX() - w * 0.5f;
         const float asc = st.font.getAscent(), desc = st.font.getDescent();
         const float base = box.getY() + (box.getHeight() - (asc + desc)) * 0.5f + asc;
-        const auto t = AffineTransform::translation (x, base);
+        const auto t = AffineTransform::scale (squeeze, 1.0f).translated (x, base);
 
         if (! st.shadowDown.isTransparent()) { g.setColour (st.shadowDown); ga.draw (g, t.translated (0.0f, 1.0f)); }
         if (! st.shadowUp.isTransparent())   { g.setColour (st.shadowUp);   ga.draw (g, t.translated (0.0f, -0.5f)); }
@@ -837,7 +854,9 @@ namespace vskin
     void PbKnob::paint (Graphics& g)
     {
         const auto f = face();
-        drawText (g, ui (label), styles::eng(), { f.getX() - 20.0f, f.getY(), f.getWidth() + 40.0f, 11.0f });
+        // höchstens so breit wie die eigene Zelle, damit Nachbarn im 80er-Raster nie überlappen
+        drawText (g, ui (label), styles::eng(), { f.getX() - 20.0f, f.getY(), f.getWidth() + 40.0f, 11.0f },
+                  Justification::centred, cellWidth);
         drawKnob (g, knobCentre(), small, -135.0f + 270.0f * toNorm (value), (hover || dragging) && ! dimmed);
         drawText (g, valueText(), styles::value(), { f.getX() - 20.0f, f.getY() + 18.0f + knobRadius() * 2.0f + 7.0f, f.getWidth() + 40.0f, 10.5f });
     }
